@@ -93,16 +93,16 @@ def solve_case(items, W, total_w, total_v):
 
 
 def main():
-    inp = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
-    out = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
-    names = [n for n in os.listdir(inp) if n.endswith('.in')]
+    inp_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    names = [n for n in os.listdir(inp_dir) if n.endswith('.in')]
     name = names[0]
-    with open(inp + '/' + name, 'rb') as f:
+    with open(inp_dir + '/' + name, 'rb') as f:
         nums = list(map(int, f.read().split()))
     pos = 0
     t = nums[pos]
     pos += 1
-    out = []
+    answers = []
     for _ in range(t):
         n = nums[pos]
         W = nums[pos + 1]
@@ -118,11 +118,11 @@ def main():
                 items.append((w, v))
                 total_w += w
                 total_v += v
-        out.append(str(solve_case(items, W, total_w, total_v)))
-    os.makedirs(out, exist_ok=True)
+        answers.append(str(solve_case(items, W, total_w, total_v)))
+    os.makedirs(out_dir, exist_ok=True)
     stem = name[:-3] if name.endswith('.in') else name
-    with open(out + '/' + stem + '.out', 'w') as f:
-        f.write('\n'.join(out))
+    with open(out_dir + '/' + stem + '.out', 'w') as f:
+        f.write('\n'.join(answers))
         f.write('\n')
 
 
