@@ -93,9 +93,11 @@ def solve_case(items, W, total_w, total_v):
 
 
 def main():
-    names = [n for n in os.listdir('/input') if n.endswith('.in')]
+    inp = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+    out = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    names = [n for n in os.listdir(inp) if n.endswith('.in')]
     name = names[0]
-    with open('/input/' + name, 'rb') as f:
+    with open(inp + '/' + name, 'rb') as f:
         nums = list(map(int, f.read().split()))
     pos = 0
     t = nums[pos]
@@ -117,9 +119,9 @@ def main():
                 total_w += w
                 total_v += v
         out.append(str(solve_case(items, W, total_w, total_v)))
-    os.makedirs('/output', exist_ok=True)
+    os.makedirs(out, exist_ok=True)
     stem = name[:-3] if name.endswith('.in') else name
-    with open('/output/' + stem + '.out', 'w') as f:
+    with open(out + '/' + stem + '.out', 'w') as f:
         f.write('\n'.join(out))
         f.write('\n')
 
